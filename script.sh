@@ -8,20 +8,27 @@
 set -euo pipefail
 export LC_ALL=C
 
-BLUE='\033[0;34m'
-RESET='\033[0m'
-clear
-echo -e "${BLUE}"
-cat << "EOF"
-  ____            ___        __      
- / ___| _   _ ___|_ _|_ __  / _| ___ 
+print_banner() {
+    local banner_blue='' banner_reset=''
+    if [ -t 1 ] && [ -z "${NO_COLOR+x}" ]; then
+        banner_blue='\033[0;34m'
+        banner_reset='\033[0m'
+    fi
+
+    printf '%b' "$banner_blue"
+    cat << 'BANNER'
+  ____            ___        __
+ / ___| _   _ ___|_ _|_ __  / _| ___
  \___ \| | | / __|| || '_ \| |_ / _ \
   ___) | |_| \__ \| || | | |  _| (_) |
- |____/ \__, |___/___|_| |_|_|  \___/ 
-        |___/                         
-EOF
-echo -e "${RESET}"
-echo ""
+ |____/ \__, |___/___|_| |_|_|  \___/
+        |___/
+  Read-only Linux host overview
+BANNER
+    printf '%b\n' "$banner_reset"
+}
+
+print_banner
 
 run_security=0
 for arg in "$@"; do
