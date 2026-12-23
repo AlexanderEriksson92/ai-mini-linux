@@ -1,0 +1,1 @@
+The long-term goal of script.sh is to provide a clear, maintainable, read-only overview of a Linux host's users, hardware, network, processes, and security posture. It is for system administrators, students, and security practitioners inspecting Linux machines they are authorized to examine. It must not exploit, modify, disable, or damage the host, its services, or its data.
