@@ -6,6 +6,7 @@ Guidelines for agents working in this repository.
 
 - **Portable, dependency-light Bash:** use standard `bash` and coreutils available on typical Linux systems; avoid new external tools or distro-specific assumptions without asking first.
 - **Bash safety & shellcheck:** quote all variable expansions, use `set -euo pipefail` where safe, avoid `eval` and unquoted globbing, and verify changes with `shellcheck script.sh`.
+- **ShellCheck gate (required before PR):** `./test_shellcheck.sh` must pass before a pull request is created. It runs `shellcheck` on `script.sh` and exits non-zero on any warning or error.
 
 ## Security checks
 
